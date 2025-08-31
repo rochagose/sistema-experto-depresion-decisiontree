@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados de la Encuesta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-white">
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1f6f8b;">
+        <div class="container">
+            <a class="navbar-brand" href="#">Sistema Experto</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="se.html">Encuesta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="caracteristicas.html">Características del Sistema Experto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="codigo.html">Código Fuente</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5" style="margin-bottom: 80px;"> <!-- Margen inferior -->
+        <h1 class="text-center">Resultados</h1>
+        <div class="card bg-secondary text-white mt-4">
+            <div class="card-body">
+                <h2 class="card-title text-center">Resumen de tu Encuesta</h2>
+
+                <ul class="list-group list-group-flush bg-secondary">
+                    <li class="list-group-item bg-secondary text-white"><strong>Género:</strong> {{ genero }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Edad:</strong> {{ edad }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Presión Académica:</strong> {{ presion_academica }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Satisfacción Académica:</strong> {{ satisfaccion_academica }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Horas de Sueño:</strong> {{ horas_sueno }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Hábitos Alimenticios:</strong> {{ habitos_alimenticios }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Pensamientos Suicidas:</strong> {{ pensamientos_suicidas }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Horas de Estudio:</strong> {{ horas_estudio }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Presión Económica:</strong> {{ presion_economica }}</li>
+                    <li class="list-group-item bg-secondary text-white"><strong>Antecedentes de Depresión:</strong> {{ antecedentes_depresion }}</li>
+                </ul>
+
+                <!-- Diagnóstico -->
+                <div class="mt-4">
+                    <h3 class="text-center">Posible diagnóstico:</h3>
+                    <h2 class="text-center">{{ result }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón para regresar -->
+        <div class="text-center mt-4">
+            <a href="index.html" class="btn btn-dark">Regresar al Formulario</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-center text-white py-3">
+        <p>&copy; 2024 Encuesta Académica. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

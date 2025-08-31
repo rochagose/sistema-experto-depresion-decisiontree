@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta Académica</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-dark text-white">
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1f6f8b;">
+        <div class="container">
+            <a class="navbar-brand" href="#">Sistema Experto</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="se.html">Encuesta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="caracteristicas.html">Características del Sistema Experto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="codigo.html">Código Fuente</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5" style="margin-bottom: 80px;"> <!-- Agregado margen inferior -->
+        <h1 class="text-center">Encuesta</h1>
+        <form action="/procesar" method="POST">
+            <!-- Género -->
+            <div class="mb-3">
+                <label class="form-label">Género:</label>
+                <div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="genero" id="generoMasculino"
+                            value="Masculino" required>
+                        <label class="form-check-label" for="generoMasculino">Masculino</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="genero" id="generoFemenino" value="Femenino">
+                        <label class="form-check-label" for="generoFemenino">Femenino</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edad -->
+            <div class="mb-3">
+                <label for="edad" class="form-label">Edad:</label>
+                <input type="number" class="form-control" id="edad" name="edad" min="18" max="32" required>
+            </div>
+
+            <!-- Presión Académica -->
+            <div class="mb-3">
+                <label for="presionAcademica" class="form-label">¿En la escala del 1 al 5, qué tanta presión académica
+                    tiene usted?</label>
+                <input type="number" class="form-control" id="presionAcademica" name="presionAcademica" min="1" max="5"
+                    required>
+            </div>
+
+            <!-- Satisfacción Académica -->
+            <div class="mb-3">
+                <label for="satisfaccionAcademica" class="form-label">¿En la escala del 1 al 5, qué tan satisfecho se
+                    siente con su desempeño académico?</label>
+                <input type="number" class="form-control" id="satisfaccionAcademica" name="satisfaccionAcademica"
+                    min="1" max="5" required>
+            </div>
+
+            <!-- Horas de Sueño -->
+            <div class="mb-3">
+                <label class="form-label">¿Cuántas horas duerme al día?</label>
+                <select class="form-select" name="horasSueno" required>
+                    <option value="" selected disabled>Seleccione una opción</option>
+                    <option value="Menos de 5 horas">Menos de 5 horas</option>
+                    <option value="5 a 6 horas">5 a 6 horas</option>
+                    <option value="7 a 8 horas">7 a 8 horas</option>
+                    <option value="Más de 8 horas">Más de 8 horas</option>
+                </select>
+            </div>
+
+            <!-- Hábitos Alimenticios -->
+            <div class="mb-3">
+                <label class="form-label">Hábitos alimenticios saludables</label>
+                <div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="habitosAlimenticios" id="habitosSal"
+                            value="Saludables" required>
+                        <label class="form-check-label" for="habitosSal">Saludables</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="habitosAlimenticios" id="habitosNo"
+                            value="No saludables">
+                        <label class="form-check-label" for="habitosNo">No saludables</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="habitosAlimenticios" id="habitosMod"
+                            value="Moderados">
+                        <label class="form-check-label" for="habitosMod">Moderados</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pensamientos Suicidas -->
+            <div class="mb-3">
+                <label class="form-label">¿Alguna vez ha tenido pensamientos suicidas?</label>
+                <div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pensamientosSuicidas" id="suicidasSi"
+                            value="Si" required>
+                        <label class="form-check-label" for="suicidasSi">Sí</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pensamientosSuicidas" id="suicidasNo"
+                            value="No">
+                        <label class="form-check-label" for="suicidasNo">No</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horas de Estudio -->
+            <div class="mb-3">
+                <label for="horasEstudio" class="form-label">Horas dedicadas al estudio:</label>
+                <select class="form-select" id="horasEstudio" name="horasEstudio" required>
+                    <option value="" selected disabled>Seleccione una opción</option>
+                    <script>
+                        for (let i = 0; i <= 12; i++) {
+                            document.write(`<option value="${i}">${i}</option>`);
+                        }
+                    </script>
+                </select>
+            </div>
+
+            <!-- Presión Económica -->
+            <div class="mb-3">
+                <label for="presionEconomica" class="form-label">¿En la escala del 1 al 5, qué tanta presión económica
+                    tiene usted?</label>
+                <input type="number" class="form-control" id="presionEconomica" name="presionEconomica" min="1" max="5"
+                    required>
+            </div>
+
+            <!-- Antecedentes de Depresión -->
+            <div class="mb-3">
+                <label class="form-label">¿En su familia existen antecedentes de depresión?</label>
+                <div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="antecedentesDepresion" id="depresionSi"
+                            value="Si" required>
+                        <label class="form-check-label" for="depresionSi">Sí</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="antecedentesDepresion" id="depresionNo"
+                            value="No">
+                        <label class="form-check-label" for="depresionNo">No</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de Enviar -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-dark">Valorar</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-center text-white py-3">
+        <p>&copy; 2024 Encuesta Académica. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

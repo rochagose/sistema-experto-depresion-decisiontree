@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código Fuente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+        }
+
+        .code-container {
+            background-color: #1f6f8b;
+            padding: 20px;
+            border-radius: 8px;
+            color: #f5f5f5;
+        }
+
+        pre {
+            background-color: #0d3b56;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        footer {
+            background-color: #1f6f8b;
+            color: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1f6f8b;">
+        <div class="container">
+            <a class="navbar-brand" href="#">Sistema Experto</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="se.html">Encuesta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="caracteristicas.html">Características</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="codigo.html">Código Fuente</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="display-4 text-center">Código Fuente</h1>
+        <p class="lead text-center mt-3">En esta sección se muestra una parte del código que compone el sistema experto,
+            dividido en módulos principales.</p>
+
+        <div class="mt-5">
+            <h2 class="mb-4">Entrenamiento del modelo: Árbol de Decisión</h2>
+            <div class="code-container">
+                <pre><code>
+        import numpy as np
+        import pandas as pd
+        import matplotlib.pyplot as plt
+        from sklearn.model_selection import train_test_split
+        from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+        from sklearn.compose import ColumnTransformer
+        import joblib
+
+        dataset = pd.read_csv("Depression.csv")
+        dataset = dataset.drop(['Gender', 'Age'], axis=1)
+
+        label_encoder = LabelEncoder()
+
+        dataset['Family History of Mental Illness'] = label_encoder.fit_transform(dataset['Family History of Mental Illness'])
+        dataset['Have you ever had suicidal thoughts ?'] = label_encoder.fit_transform(dataset['Have you ever had suicidal thoughts ?'])
+        dataset['Depression'] = label_encoder.fit_transform(dataset['Depression'])
+
+        X = dataset.drop(columns='Depression', axis=1)
+        y = dataset['Depression']
+
+        ct = ColumnTransformer(transformers=[('encoder', OneHotEncoder(), ['Sleep Duration', 'Dietary Habits'])], remainder='passthrough')
+        X_transformed = ct.fit_transform(X)
+        X = pd.DataFrame(X_transformed)
+
+        joblib.dump(ct, 'preprocesador.pkl') 
+        joblib.dump(label_encoder, 'label_encoder.pkl')
+        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+        from sklearn.tree import DecisionTreeClassifier
+        
+        classifier_dt = DecisionTreeClassifier(criterion='entropy', random_state=42)
+        classifier_dt.fit(X_train, y_train)
+
+        joblib.dump(classifier_dt, 'modelo_arbol.pkl')
+
+        #Prediciendo los resultados de prueba y verfificando la precision
+        from sklearn.metrics import accuracy_score, confusion_matrix
+        #Arbol de decision
+        y_pred = classifier_dt.predict(X_test)
+        cm = confusion_matrix(y_test, y_pred)
+        print(cm)
+        print("Arbol de decision")
+        accuracy_score(y_test, y_pred)
+
+
+                </code></pre>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h2 class="mb-4">Aplicación del Módelo</h2>
+            <div class="code-container">
+                <pre><code>
+        from flask import Flask, render_template, request
+        import joblib
+        import pandas as pd
+        from sklearn.model_selection import train_test_split
+        from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+        from sklearn.compose import ColumnTransformer
+        
+        app = Flask(__name__)
+        
+        modelo_dt = joblib.load('modelo_arbol.pkl')
+        preprocesador = joblib.load('preprocesador.pkl')
+        label_encoder = joblib.load('label_encoder.pkl')
+        
+        @app.route('/')
+        def index():
+            return render_template('index.html')
+        
+        @app.route('/se.html')
+        def se():
+            return render_template('se.html')
+        
+        @app.route('/resultados.html')
+        def resultados():
+            return render_template('resultados.html')
+        
+        @app.route('/caracteristicas.html')
+        def caracteristicas():
+            return render_template('caracteristicas.html')
+        
+        @app.route('/codigo.html')
+        def codigo():
+            return render_template('codigo.html')
+        
+        @app.route('/procesar', methods=['POST'])
+        def procesar():
+        
+            
+        # Recibir datos del formulario
+        edad = int(request.form['edad'])
+        genero = request.form['genero']
+        presion_academica = float(request.form['presionAcademica'])
+        satisfaccion_academica = float(request.form['satisfaccionAcademica'])
+        horas_sueno = request.form['horasSueno']
+        habitos_alimenticios = request.form['habitosAlimenticios']
+        pensamientos_suicidas = request.form['pensamientosSuicidas']
+        horas_estudio = int(request.form['horasEstudio'])
+        presion_economica = float(request.form['presionEconomica'])
+        antecedentes_depresion = request.form['antecedentesDepresion']
+    
+        #Mapear datos
+        horas_s = {
+            '7 a 8 horas':'7-8 hours',
+            '5 a 6 horas':'5-6 hours',
+            'Más de 8 horas':'More than 8 hours', 
+            'Menos de 5 horas':'Less than 5 hours'
+        }
+    
+        habitos_a = {
+            'Saludables':'Healthy',
+            'No saludables':'Unhealthy',
+            'Moderados':'Moderate'
+        }
+    
+        si_no = {
+            'Si':'Yes',
+            'No':'No',
+        }
+    
+        diagnostico = {
+            'Yes':'Posible depresión',
+            'No':'No se detectaron indicios de depresión',
+        }
+    
+        # Crear el DataFrame para los nuevos datos
+        nuevos_datos = pd.DataFrame({
+            'Academic Pressure': [presion_academica],
+            'Study Satisfaction': [satisfaccion_academica],
+            'Sleep Duration': [horas_sueno],
+            'Dietary Habits': [habitos_alimenticios],
+            'Have you ever had suicidal thoughts ?': [pensamientos_suicidas],
+            'Study Hours': [horas_estudio],
+            'Financial Stress': [presion_economica],
+            'Family History of Mental Illness': [antecedentes_depresion]
+        })
+    
+        
+    
+        nuevos_datos['Sleep Duration'] = nuevos_datos['Sleep Duration'].map(horas_s)
+        nuevos_datos['Dietary Habits'] = nuevos_datos['Dietary Habits'].map(habitos_a)
+        nuevos_datos['Have you ever had suicidal thoughts ?'] = nuevos_datos['Have you ever had suicidal thoughts ?'].map(si_no)
+        nuevos_datos['Family History of Mental Illness'] = nuevos_datos['Family History of Mental Illness'].map(si_no)
+    
+        label_encoder.fit(['Yes', 'No'])
+    
+        # Transformar las columnas categóricas con LabelEncoder
+        nuevos_datos['Family History of Mental Illness'] = label_encoder.transform(nuevos_datos['Family History of Mental Illness'])
+        nuevos_datos['Have you ever had suicidal thoughts ?'] = label_encoder.transform(nuevos_datos['Have you ever had suicidal thoughts ?'])
+    
+        # Preprocesar los datos
+        nuevos_datos_transformados = preprocesador.transform(nuevos_datos)
+    
+        # Realizar la predicción
+        prediccion = modelo_dt.predict(nuevos_datos_transformados)
+    
+        # Decodificar el resultado
+        prediccion_decodificada = label_encoder.inverse_transform(prediccion)
+    
+        # Convertir el array a un pandas Series para usar .map()
+        prediccion_decodificada = pd.Series(prediccion_decodificada)
+    
+        # Mapear los valores
+        prediccion_decodificada = prediccion_decodificada.map(diagnostico)    
+    
+        # Pasar el resultado a la plantilla
+        return render_template('resultados.html', 
+            genero=genero,
+            edad=edad,
+            presion_academica=presion_academica,
+            satisfaccion_academica=satisfaccion_academica,
+            horas_sueno=horas_sueno,
+            habitos_alimenticios=habitos_alimenticios,
+            pensamientos_suicidas=pensamientos_suicidas,
+            horas_estudio=horas_estudio,
+            presion_economica=presion_economica,
+            antecedentes_depresion=antecedentes_depresion,result=prediccion_decodificada.iloc[0])
+        
+        
+        
+        if __name__ == '__main__':
+            app.run(debug=True)
+                    </code></pre>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <footer>
+        <p>&copy; 2024 Sistema Experto. Todos los derechos reservados.</p>
+    </footer>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
